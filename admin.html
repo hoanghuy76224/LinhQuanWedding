@@ -1,0 +1,166 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin RSVP · Linh & Quân</title>
+<style>
+:root{--g:#5b7f9e;--gd:#40627f;--gl:#e8f0f6;--ink:#34495c;--mute:#708293;--line:#d8e3ec}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 15px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#f3f7fa}
+.wrap{max-width:900px;margin:0 auto;padding:22px 16px 60px}
+h1{font:600 32px Georgia,serif;color:var(--gd);text-align:center}
+.sub{text-align:center;color:var(--mute);font-size:13px;margin-bottom:18px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px}
+.tabs button{border:1px solid var(--g);background:#fff;color:var(--gd);padding:8px 16px;border-radius:99px;font:500 14px inherit;font-family:inherit;cursor:pointer}
+.tabs button.on{background:var(--g);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{font:600 22px Georgia,serif;color:var(--gd);margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font:600 28px Georgia,serif;color:var(--gd)}.stat small{color:var(--mute);font-size:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);min-width:0}
+input,textarea{flex:1}
+textarea{width:100%;resize:vertical}
+.btn{border:0;background:var(--g);color:#fff;border-radius:10px;padding:10px 14px;font:500 14px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:var(--gl);color:var(--gd)}.btn.sm{padding:6px 10px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;white-space:nowrap}
+.yes{background:#e3efdc;color:#3f6b33}.no{background:#f6e3e1;color:#9a4a42}
+.side{background:var(--gl);color:var(--gd)}
+.wish{color:var(--mute);font-size:13px;margin-top:3px}
+.link{font-size:12px;color:var(--mute);word-break:break-all}
+.hide{display:none!important}.note{color:var(--mute);font-size:13px;margin-bottom:10px}a.btn{display:inline-block;text-decoration:none}#gls{max-height:70vh;overflow:auto}#gf input,#gf select,#gcf input{flex:1 1 140px}.gmsg{color:var(--mute);font-size:13px;margin-top:8px;min-height:18px}.empty{color:var(--mute);text-align:center;padding:18px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:99px;font-size:14px;opacity:0;transition:.3s;pointer-events:none}#toast.on{opacity:1}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}thead{display:none}tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}td{display:block;border:0;padding:2px 0}}
+#lock{position:fixed;inset:0;z-index:99;background:#f3f7fa;display:flex;align-items:center;justify-content:center;padding:16px}#lock form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;width:100%;max-width:340px;text-align:center}#lock h1{margin-bottom:4px}#lock input{width:100%;margin:14px 0 10px}#lock .btn{width:100%}#lerr{color:#9a4a42;font-size:13px;min-height:18px;margin-top:8px}
+</style></head><body><div id="lock"><form id="lf"><h1>Linh &amp; Quân</h1><div class="sub">Nhập mật khẩu để vào trang quản lý</div><input id="lp" type="password" autocomplete="current-password" placeholder="Mật khẩu"><button class="btn">Vào</button><div id="lerr"></div></form></div><script src="/xlsx.min.js"></script>
+<div class="wrap">
+<h1>Linh &amp; Quân</h1><div class="sub">Trang quản lý thiệp cưới</div>
+<div class="tabs"><button class="on" data-t="rsvp">Xác nhận tham dự</button><button data-t="guest">Khách mời</button><button data-t="gift">Tiền mừng</button><button data-t="help">Hướng dẫn</button></div>
+
+<section id="t-rsvp">
+<div class="stats"><div class="stat"><b id="s1">0</b><small>Lượt xác nhận</small></div><div class="stat"><b id="s2">0</b><small>Sẽ đến</small></div><div class="stat"><b id="s3">0</b><small>Tổng số người</small></div><div class="stat"><b id="s4">0</b><small>Không đến</small></div></div>
+<div class="card"><div class="row" style="margin-bottom:10px"><input id="q" placeholder="Tìm tên…"><select id="ft"><option value="">Tất cả</option><option value="co">Sẽ đến</option><option value="khong">Không đến</option></select><button class="btn ghost" id="csv">Xuất Excel</button></div>
+<table><thead><tr><th>Khách</th><th>Tham dự</th><th>Số người</th><th>Tên trên thiệp</th><th>Thời gian</th><th></th></tr></thead><tbody id="tb"><tr><td colspan="6" class="empty">Đang tải…</td></tr></tbody></table></div>
+</section>
+
+<section id="t-guest" class="hide">
+<div class="card"><h2>1. Tải file mẫu</h2><p class="note">Điền mỗi khách một dòng ở sheet Danh sách.</p><a class="btn" href="/dskhachmoi.xlsx" download="dskhachmoi.xlsx">Tải file mẫu Excel</a></div>
+<div class="card"><h2>2. Tải danh sách đã điền lên</h2><input type="file" id="imp" accept=".xlsx,.xls,.csv" style="width:100%"><div class="gmsg" id="impMsg"></div>
+<div class="row hide" id="impAct"><button class="btn" id="impOk">Tạo link mời</button><button class="btn ghost" id="impNo">Hủy</button></div></div>
+<div class="card"><h2>Thêm tay</h2><textarea id="gl" rows="3" placeholder="Mỗi dòng một tên, vd:&#10;Gia đình bác Hùng&#10;Anh Tuấn"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="add">Thêm</button></div></div>
+<div class="card"><h2>Danh sách link <span id="gcount"></span></h2><div class="row" style="margin-bottom:8px"><input id="lq" placeholder="Tìm tên, nhóm…"></div>
+<div class="row" style="margin-bottom:8px"><button class="btn ghost sm" id="xls">Xuất Excel kèm link</button><button class="btn ghost sm" id="cpall">Copy tất cả</button><button class="btn ghost sm" id="clr">Xóa danh sách</button></div><div id="gls"><div class="empty">Đang tải…</div></div></div></section>
+<section id="t-gift" class="hide">
+<div class="card" id="gLock"><h2>Sổ tiền mừng</h2><form id="gLf" class="row"><input id="gPw" type="password" placeholder="Mật khẩu sổ tiền mừng" autocomplete="off" required><button class="btn">Mở sổ</button></form><div class="gmsg" id="gLm"></div></div>
+<div id="gApp" class="hide">
+<div class="stats"><div class="stat"><b id="g1">0</b><small>Tổng tiền (đ)</small></div><div class="stat"><b id="g2">0</b><small>Số phong bì</small></div><div class="stat"><b id="g3">0</b><small>Tiền mặt (đ)</small></div><div class="stat"><b id="g4">0</b><small>Chuyển khoản (đ)</small></div></div>
+<div class="card"><h2 id="gTitle">Ghi phong bì</h2><form id="gf" class="row"><input id="gn" maxlength="80" placeholder="Tên khách" required><input id="ga" inputmode="numeric" placeholder="Số tiền (đ)"><select id="gm"><option>Tiền mặt</option><option>Chuyển khoản</option><option>Vàng / quà</option></select><select id="gs"><option>Nhà gái</option><option>Nhà trai</option><option>Bạn chung</option></select><input id="go" maxlength="200" placeholder="Ghi chú"><button class="btn" id="gSave">Lưu</button><button class="btn ghost hide" type="button" id="gCancel">Hủy sửa</button></form></div>
+<div class="card"><div class="row" style="margin-bottom:10px"><input id="gq" placeholder="Tìm tên…"><button class="btn ghost" id="gCsv">Xuất Excel</button><button class="btn ghost" id="gOut">Khóa sổ</button></div><div id="gList"></div></div>
+<div class="card"><h2>Đổi mật khẩu sổ</h2><form id="gcf" class="row"><input id="gOld" type="password" placeholder="Mật khẩu cũ" required><input id="gNew" type="password" placeholder="Mật khẩu mới (từ 6 ký tự)" minlength="6" required><button class="btn" id="gChg">Đổi</button></form><div class="gmsg" id="gCm"></div></div>
+</div></section>
+<section id="t-help" class="hide"><div class="card"><h2>Mời khách bằng file Excel</h2><p>Vào tab Khách mời, bấm Tải file mẫu Excel. Điền tên ở cột Tên khách mời đúng như muốn hiện trên thiệp, mỗi khách một dòng, rồi lưu file. Quay lại đây, chọn file ở mục 2, kiểm tra số lượng và bấm Tạo link mời. Tải lên lại file đã sửa thì tên trùng không bị nhân đôi; tên đã bỏ khỏi file vẫn còn trong danh sách, muốn bỏ thì bấm Xóa.</p></div>
+<div class="card"><h2>Gửi thiệp</h2><p>Ở Danh sách link, bấm Copy cạnh tên khách rồi dán vào Zalo hoặc Messenger của đúng người đó. Thiệp sẽ hiện tên khách thay cho Quý gia đình. Nút Xuất Excel kèm link cho ra file có sẵn link của từng người.</p></div>
+<div class="card"><h2>Xem khách xác nhận</h2><p>Tab Xác nhận tham dự hiện tên, số người, tên ghi trên thiệp. Có ô tìm tên, lọc và nút Xuất Excel. Nút Xóa không khôi phục được.</p></div>
+<div class="card"><h2>Sổ tiền mừng</h2><p>Mở bằng mật khẩu sổ riêng, ghi từng phong bì, sửa, xóa, xuất Excel. Đổi mật khẩu sổ ở cuối trang, nhớ giữ kỹ mật khẩu mới.</p></div>
+<div class="card"><h2>Lưu ý</h2><p>Nếu đang mở trong Messenger hoặc Zalo mà không tải được file, bấm dấu ba chấm và chọn mở bằng Chrome hoặc Safari.</p></div>
+</section>
+</div><div id="toast"></div>
+<script type="module">
+const $=s=>document.querySelector(s),BASE='https://linhquanwedding.khunglongcon.com/';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1600)};
+const copy=t=>navigator.clipboard.writeText(t).then(()=>toast('Đã copy')).catch(()=>prompt('Copy:',t));
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));$('#t-rsvp').classList.toggle('hide',b.dataset.t!='rsvp');$('#t-guest').classList.toggle('hide',b.dataset.t!='guest');$('#t-gift').classList.toggle('hide',b.dataset.t!='gift');$('#t-help').classList.toggle('hide',b.dataset.t!='help')});
+
+const HASH='b02c60fbb5a522c9ffc9df058f542c546b5b211bac5bb080a8d15fd130f0dca6';
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+let ok=false,GKEY='';try{GKEY=sessionStorage.getItem('lq_key')||'';ok=!!GKEY&&sessionStorage.getItem('lq_ok')===HASH}catch(e){}
+async function start(){
+/* RSVP */
+let rows=[];
+const A=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),F=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+const db=F.getFirestore(A.initializeApp({apiKey:"AIzaSyDKojhw5-SFWukGSN_oSjw5vxJngrfIogo",authDomain:"vo-iu-dino-848d2.firebaseapp.com",projectId:"vo-iu-dino-848d2"}));
+const fmt=d=>d?d.toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'';
+function render(){
+  const q=$('#q').value.trim().toLowerCase(),fs='',ft=$('#ft').value;
+  const base=rows.filter(r=>!fs||r.side==fs);
+  const yes=base.filter(r=>r.attend=='co');
+  $('#s1').textContent=base.filter(r=>r.attend).length;$('#s2').textContent=yes.length;$('#s3').textContent=yes.reduce((a,r)=>a+(+r.count||1),0);$('#s4').textContent=base.filter(r=>r.attend=='khong').length;
+  const v=base.filter(r=>(!ft||r.attend==ft)&&(!q||String(r.name).toLowerCase().includes(q)));
+  $('#tb').innerHTML=v.length?v.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td><span class="tag ${r.attend=='co'?'yes':r.attend?'no':'side'}">${r.attend=='co'?'Sẽ đến':r.attend?'Không đến':'Lời chúc'}</span></td><td>${r.attend=='co'?(+r.count||1):'-'}</td><td>${esc(r.invitedAs||"-")}</td><td>${fmt(r.t)}</td><td><button class="btn ghost sm" data-x="${r.id}">Xóa</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Chưa có xác nhận nào</td></tr>';
+}
+F.onSnapshot(F.query(F.collection(db,"rsvp_linhquan"),F.orderBy("createdAt","desc")),s=>{rows=s.docs.map(d=>({...d.data(),id:d.id,t:d.data().createdAt?.toDate?.()}));render()},e=>{$('#tb').innerHTML='<tr><td colspan="6" class="empty">Không tải được dữ liệu</td></tr>'});
+['#q','#ft'].forEach(k=>$(k).oninput=render);
+$('#tb').onclick=async e=>{const id=e.target.dataset.x;if(!id)return;const r=rows.find(x=>x.id==id);if(!confirm('Xóa xác nhận của '+(r?.name||'')+'? Không khôi phục được.'))return;try{await F.deleteDoc(F.doc(db,'rsvp_linhquan',id));toast('Đã xóa')}catch(err){toast('Không xóa được')}};
+$('#csv').onclick=()=>{const c=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const t='﻿Tên,Tham dự,Số người,Tên trên thiệp,Thời gian\n'+rows.map(r=>[r.name,r.attend=='co'?'Sẽ đến':r.attend?'Không đến':'Lời chúc',r.attend=='co'?(+r.count||1):0,r.invitedAs,fmt(r.t)].map(c).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='rsvp-linh-quan.csv';a.click()};
+
+/* Khách mời: lưu Firestore để mở máy nào cũng thấy */
+const gcol=()=>F.collection(db,'guests_linhquan',GKEY,'entries');
+const clean=s=>String(s??'').replace(/_/g,' ').replace(/\s+/g,' ').trim().slice(0,80).normalize('NFC');
+const fold=s=>clean(s).toLowerCase();
+const mk=n=>BASE+'?to='+encodeURIComponent(clean(n).replace(/ /g,'_'));
+let gs=[],pend=[];
+const shown=()=>{const q=fold($('#lq').value);return gs.filter(g=>!q||fold(g.n).includes(q)||String(g.g||'').toLowerCase().includes(q))};
+function rg(){const v=shown();$('#gcount').textContent='('+gs.length+')';
+ $('#gls').innerHTML=v.length?'<table><tbody>'+v.map(g=>`<tr><td><b>${esc(g.n)}</b>${g.g||g.note?`<div class="wish">${esc([g.g,g.note].filter(Boolean).join(' · '))}</div>`:''}<div class="link">${esc(mk(g.n))}</div></td><td style="text-align:right;white-space:nowrap"><button class="btn sm" data-c="${g.id}">Copy</button> <button class="btn ghost sm" data-d="${g.id}">Xóa</button></td></tr>`).join('')+'</tbody></table>':'<div class="empty">'+(gs.length?'Không tìm thấy':'Chưa có khách nào')+'</div>'}
+F.onSnapshot(gcol(),s=>{gs=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.at||0)-(b.at||0));rg()},()=>{$('#gls').innerHTML='<div class="empty">Không tải được danh sách, kiểm tra mạng rồi mở lại</div>'});
+async function saveGuests(list){const now=Date.now();
+ for(let i=0;i<list.length;i+=400){const b=F.writeBatch(db);
+  for(let j=i;j<Math.min(i+400,list.length);j++){const x=list[j],id=(await sha(fold(x.n))).slice(0,24),old=gs.find(g=>g.id===id);
+   b.set(F.doc(db,'guests_linhquan',GKEY,'entries',id),{n:x.n,g:x.g||old?.g||'',note:x.note||old?.note||'',at:old?.at||now+j})}
+  await b.commit()}}
+function parseRows(rows){
+ const head=rows.findIndex(r=>r.some(c=>/^(họ )?(và )?tên/i.test(String(c).normalize('NFC').trim())));
+ if(head<0)return null;
+ const h=rows[head].map(c=>String(c).normalize('NFC').trim().toLowerCase());
+ const ni=h.findIndex(c=>/^(họ )?(và )?tên/.test(c)),gi=h.findIndex(c=>c.startsWith('nhóm')),oi=h.findIndex(c=>c.startsWith('ghi chú'));
+ const seen=new Set(),out=[];let dup=0;
+ for(const r of rows.slice(head+1)){const n=clean(r[ni]);if(!n)continue;if(seen.has(fold(n))){dup++;continue}seen.add(fold(n));
+  out.push({n,g:gi<0?'':String(r[gi]??'').trim().slice(0,60),note:oi<0?'':String(r[oi]??'').trim().slice(0,120)})}
+ return {out,dup}}
+const resetImp=()=>{pend=[];$('#imp').value='';$('#impAct').classList.add('hide')};
+$('#imp').onchange=async e=>{const f=e.target.files[0],m=$('#impMsg');pend=[];$('#impAct').classList.add('hide');if(!f)return;
+ try{if(f.size>3e6)throw 0;const buf=await f.arrayBuffer();
+  const wb=/\.csv$/i.test(f.name)?XLSX.read(new TextDecoder('utf-8').decode(buf),{type:'string',raw:true}):XLSX.read(buf,{type:'array'});
+  const res=parseRows(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''}));
+  if(!res){m.textContent='Không thấy cột Tên khách mời. Bạn dùng đúng file mẫu nhé.';return}
+  if(!res.out.length){m.textContent='File chưa có tên khách nào ở sheet Danh sách.';return}
+  if(res.out.length>2000){m.textContent='File hơn 2000 khách, bạn chia nhỏ giúp mình.';return}
+  pend=res.out;m.textContent=`Đọc được ${pend.length} khách${res.dup?`, bỏ ${res.dup} dòng trùng`:''}: ${pend.slice(0,5).map(x=>x.n).join(', ')}${pend.length>5?'…':''}`;$('#impAct').classList.remove('hide')
+ }catch(x){m.textContent='Không đọc được file. Hãy dùng file .xlsx hoặc .csv.'}};
+$('#impNo').onclick=()=>{resetImp();$('#impMsg').textContent=''};
+$('#impOk').onclick=async()=>{if(!pend.length)return;const b=$('#impOk'),n=pend.length;b.disabled=true;$('#impMsg').textContent='Đang lưu…';
+ try{await saveGuests(pend);resetImp();$('#impMsg').textContent=`Đã tạo link cho ${n} khách, xem ở danh sách bên dưới.`}catch(x){$('#impMsg').textContent='Chưa lưu được, bạn thử lại nhé.'}b.disabled=false};
+$('#add').onclick=async()=>{const ns=$('#gl').value.split('\n').map(clean).filter(Boolean);if(!ns.length)return;try{await saveGuests(ns.map(n=>({n})));$('#gl').value='';toast('Đã thêm '+ns.length+' khách')}catch(x){toast('Chưa lưu được')}};
+$('#lq').oninput=rg;
+$('#gls').onclick=async e=>{const {c,d}=e.target.dataset;if(c)copy(mk(gs.find(g=>g.id===c).n));if(d){const x=gs.find(g=>g.id===d);if(confirm('Xóa khách '+x.n+'?'))try{await F.deleteDoc(F.doc(db,'guests_linhquan',GKEY,'entries',d))}catch(err){toast('Không xóa được')}}};
+$('#cpall').onclick=()=>{const v=shown();if(v.length)copy(v.map(g=>g.n+': '+mk(g.n)).join('\n'))};
+$('#clr').onclick=async()=>{if(!gs.length||!confirm('Xóa toàn bộ '+gs.length+' khách trong danh sách? Link đã gửi vẫn mở được.'))return;try{const all=gs.slice();for(let i=0;i<all.length;i+=400){const b=F.writeBatch(db);all.slice(i,i+400).forEach(g=>b.delete(F.doc(db,'guests_linhquan',GKEY,'entries',g.id)));await b.commit()}}catch(x){toast('Không xóa được')}};
+$('#xls').onclick=()=>{if(!gs.length)return toast('Chưa có khách');const ws=XLSX.utils.aoa_to_sheet([['Tên khách mời','Nhóm','Ghi chú','Link mời'],...gs.map(g=>[g.n,g.g||'',g.note||'',mk(g.n)])]);ws['!cols']=[{wch:34},{wch:18},{wch:24},{wch:80}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Link mời');XLSX.writeFile(wb,'link-moi-linh-quan.xlsx')};
+
+/* Sổ tiền mừng: dữ liệu nằm dưới khoá suy ra từ mật khẩu sổ */
+const GV="7d48877bc40024e9b53517c60ee878962ac97225c96e324ad78dbe7d99ed0650",GC='giftbook_linhquan',GM='giftbook_linhquan_meta';
+const gkey=async p=>(await sha('lq-gift-key|'+p)).slice(0,40),num=n=>(+n||0).toLocaleString('vi-VN');
+let K=null,G=[],eid=null,stop=null;
+const ents=k=>F.collection(db,GC,k,'entries');
+async function valid(p){const changed=(await F.getDoc(F.doc(db,GM,'state'))).exists();return changed?(await F.getDoc(F.doc(db,GC,await gkey(p)))).exists():await sha('lq-gift-verify|'+p)===GV}
+function reset(){eid=null;$('#gf').reset();$('#gTitle').textContent='Ghi phong bì';$('#gCancel').classList.add('hide')}
+function rGift(){const sum=a=>a.reduce((t,x)=>t+(x.amount||0),0),q=$('#gq').value.trim().toLowerCase();
+ $('#g1').textContent=num(sum(G));$('#g2').textContent=G.length;$('#g3').textContent=num(sum(G.filter(x=>x.method=='Tiền mặt')));$('#g4').textContent=num(sum(G.filter(x=>x.method=='Chuyển khoản')));
+ const v=G.filter(x=>!q||String(x.name).toLowerCase().includes(q));
+ $('#gList').innerHTML=v.length?'<table><tbody>'+v.map(x=>`<tr><td><b>${esc(x.name)}</b><div class="wish">${esc([x.side,x.method,x.note].filter(Boolean).join(' · '))}</div></td><td>${num(x.amount)} đ</td><td style="text-align:right;white-space:nowrap"><button class="btn ghost sm" data-e="${x.id}">Sửa</button> <button class="btn ghost sm" data-x="${x.id}">Xóa</button></td></tr>`).join('')+'</tbody></table>':'<div class="empty">Chưa ghi phong bì nào</div>'}
+function openBook(){$('#gLock').classList.add('hide');$('#gApp').classList.remove('hide');stop=F.onSnapshot(ents(K),s=>{G=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.at||0)-(a.at||0));rGift()},()=>{$('#gList').innerHTML='<div class="empty">Không tải được sổ</div>'})}
+function lockBook(){stop&&stop();stop=null;K=null;G=[];reset();$('#gList').innerHTML='';$('#gApp').classList.add('hide');$('#gLock').classList.remove('hide')}
+$('#gLf').onsubmit=async e=>{e.preventDefault();const p=$('#gPw').value;$('#gLm').textContent='Đang mở…';try{if(!await valid(p)){$('#gLm').textContent='Sai mật khẩu';return}K=await gkey(p);$('#gPw').value='';$('#gLm').textContent='';openBook()}catch(x){$('#gLm').textContent='Không mở được, kiểm tra mạng rồi thử lại'}};
+$('#gf').onsubmit=async e=>{e.preventDefault();const name=$('#gn').value.trim();if(!name)return;const d={name,amount:Math.min(1e9,+$('#ga').value.replace(/\D/g,'')||0),method:$('#gm').value,side:$('#gs').value,note:$('#go').value.trim()};$('#gSave').disabled=true;try{if(eid)await F.updateDoc(F.doc(db,GC,K,'entries',eid),d);else await F.addDoc(ents(K),{...d,at:Date.now()});reset();toast('Đã lưu')}catch(x){toast('Không lưu được')}$('#gSave').disabled=false};
+$('#gCancel').onclick=reset;$('#gq').oninput=rGift;$('#gOut').onclick=lockBook;
+$('#gList').onclick=async e=>{const {e:ed,x:del}=e.target.dataset;if(ed){const x=G.find(g=>g.id==ed);eid=ed;$('#gn').value=x.name;$('#ga').value=x.amount||'';$('#gm').value=x.method;$('#gs').value=x.side;$('#go').value=x.note||'';$('#gTitle').textContent='Sửa phong bì';$('#gCancel').classList.remove('hide');$('#gf').scrollIntoView({behavior:'smooth',block:'center'})}if(del){const x=G.find(g=>g.id==del);if(confirm('Xóa phong bì của '+x.name+'? Không khôi phục được.'))try{await F.deleteDoc(F.doc(db,GC,K,'entries',del))}catch(err){toast('Không xóa được')}}};
+$('#gCsv').onclick=()=>{const c=s=>{let v=String(s??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeffTên,Số tiền,Hình thức,Bên,Ghi chú\n'+G.map(x=>[x.name,x.amount,x.method,x.side,x.note].map(c).join(',')).join('\n')],{type:'text/csv'}));a.download='tien-mung-linh-quan.csv';a.click()};
+$('#gcf').onsubmit=async e=>{e.preventDefault();const o=$('#gOld').value,n=$('#gNew').value,m=$('#gCm');$('#gChg').disabled=true;m.textContent='Đang đổi…';try{const ok=K===await gkey(o),nk=await gkey(n);if(!ok)m.textContent='Mật khẩu cũ không đúng';else if(nk===K)m.textContent='Mật khẩu mới trùng mật khẩu cũ';else{const old=K,docs=(await F.getDocs(ents(old))).docs;await F.setDoc(F.doc(db,GC,nk),{createdAt:F.serverTimestamp()});for(const d of docs)await F.setDoc(F.doc(db,GC,nk,'entries',d.id),d.data());await F.setDoc(F.doc(db,GM,'state'),{changed:true,at:F.serverTimestamp()});for(const d of docs)await F.deleteDoc(F.doc(db,GC,old,'entries',d.id));await F.deleteDoc(F.doc(db,GC,old));stop&&stop();K=nk;openBook();$('#gcf').reset();m.textContent='Đã đổi mật khẩu sổ'}}catch(x){m.textContent='Chưa đổi được, thử lại'}$('#gChg').disabled=false};
+}
+const unlock=()=>{$('#lock').remove();start()};
+if(ok)unlock();else{$('#lp').focus();$('#lf').onsubmit=async e=>{e.preventDefault();if(await sha($('#lp').value)===HASH){GKEY=(await sha('lq-guest-key|'+$('#lp').value)).slice(0,40);try{sessionStorage.setItem('lq_key',GKEY);sessionStorage.setItem('lq_ok',HASH)}catch(e){}unlock()}else{$('#lerr').textContent='Sai mật khẩu';$('#lp').value=''}}}
+</script></body></html>

@@ -42,10 +42,11 @@ th{color:var(--mute);font-weight:500;font-size:12px;text-transform:uppercase;let
 @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}thead{display:none}tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}td{display:block;border:0;padding:2px 0}}
 #lock{position:fixed;inset:0;z-index:99;background:#f3f7fa;display:flex;align-items:center;justify-content:center;padding:16px}#lock form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;width:100%;max-width:340px;text-align:center}#lock h1{margin-bottom:4px}#lock input{width:100%;margin:14px 0 10px}#lock .btn{width:100%}#lerr{color:#9a4a42;font-size:13px;min-height:18px;margin-top:8px}
 .ck{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.ck input{flex:0 0 auto;width:18px;height:18px;accent-color:var(--g)}.ck label{flex:1;min-width:0}.ck.done label{text-decoration:line-through;color:var(--mute)}.ckbar{height:8px;background:var(--gl);border-radius:99px;overflow:hidden;margin:8px 0}.ckbar i{display:block;height:100%;width:0;background:var(--g)}
+.ty{margin-top:12px}.ty textarea{display:block;margin-bottom:6px}#tyTone,#tyRole{width:100%}#tyGuest{width:100%;margin-top:8px}
 </style></head><body><div id="lock"><form id="lf"><h1>Linh &amp; Quân</h1><div class="sub">Nhập mật khẩu để vào trang quản lý</div><input id="lp" type="password" autocomplete="current-password" placeholder="Mật khẩu"><button class="btn">Vào</button><div id="lerr"></div></form></div><script src="/xlsx.min.js"></script>
 <div class="wrap">
 <h1>Linh &amp; Quân</h1><div class="sub">Trang quản lý thiệp cưới</div>
-<div class="tabs"><button class="on" data-t="rsvp">Xác nhận tham dự</button><button data-t="guest">Khách mời</button><button data-t="gift">Tiền mừng</button><button data-t="check">Checklist</button><button data-t="help">Hướng dẫn</button></div>
+<div class="tabs"><button class="on" data-t="rsvp">Xác nhận tham dự</button><button data-t="guest">Khách mời</button><button data-t="gift">Tiền mừng</button><button data-t="check">Checklist</button><button data-t="ty">Cảm ơn</button><button data-t="help">Hướng dẫn</button></div>
 
 <section id="t-rsvp">
 <div class="stats"><div class="stat"><b id="s1">0</b><small>Lượt xác nhận</small></div><div class="stat"><b id="s2">0</b><small>Sẽ đến</small></div><div class="stat"><b id="s3">0</b><small>Tổng số người</small></div><div class="stat"><b id="s4">0</b><small>Không đến</small></div></div>
@@ -71,11 +72,15 @@ th{color:var(--mute);font-weight:500;font-size:12px;text-transform:uppercase;let
 <section id="t-check" class="hide">
 <div class="card"><h2>Checklist trước cưới</h2><div id="ckStat" class="note">Đang tải…</div><div class="ckbar"><i id="ckBar"></i></div><div class="gmsg" id="ckMsg"></div></div>
 <div id="ckList"></div></section>
+<section id="t-ty" class="hide">
+<div class="card"><h2>Status cảm ơn đăng Facebook</h2><select id="tyTone"></select><div id="tyFb"></div></div>
+<div class="card"><h2>Tin nhắn cảm ơn riêng</h2><select id="tyRole"></select><input id="tyGuest" maxlength="60"><div id="tyMsg"></div></div></section>
 <section id="t-help" class="hide"><div class="card"><h2>Mời khách bằng file Excel</h2><p>Vào tab Khách mời, bấm Tải file mẫu Excel. Điền tên ở cột Tên khách mời đúng như muốn hiện trên thiệp, mỗi khách một dòng, rồi lưu file. Quay lại đây, chọn file ở mục 2, kiểm tra số lượng và bấm Tạo link mời. Tải lên lại file đã sửa thì tên trùng không bị nhân đôi; tên đã bỏ khỏi file vẫn còn trong danh sách, muốn bỏ thì bấm Xóa.</p></div>
 <div class="card"><h2>Gửi thiệp</h2><p>Ở Danh sách link, bấm Copy cạnh tên khách rồi dán vào Zalo hoặc Messenger của đúng người đó. Thiệp sẽ hiện tên khách thay cho Quý gia đình. Nút Xuất Excel kèm link cho ra file có sẵn link của từng người.</p></div>
 <div class="card"><h2>Xem khách xác nhận</h2><p>Tab Xác nhận tham dự hiện tên, số người, tên ghi trên thiệp. Có ô tìm tên, lọc và nút Xuất Excel. Nút Xóa không khôi phục được.</p></div>
 <div class="card"><h2>Sổ tiền mừng</h2><p>Mở bằng mật khẩu sổ riêng, ghi từng phong bì, sửa, xóa, xuất Excel. Đổi mật khẩu sổ ở cuối trang, nhớ giữ kỹ mật khẩu mới.</p></div>
 <div class="card"><h2>Checklist</h2><p>Tab Checklist có sẵn các việc theo mốc thời gian. Xong việc nào thì tick, muốn thêm việc thì gõ vào ô cuối mỗi mốc rồi bấm Thêm, bỏ việc thì bấm Xóa. Danh sách tự lưu, mở máy nào cũng thấy.</p></div>
+<div class="card"><h2>Cảm ơn</h2><p>Tab Cảm ơn có sẵn mẫu status đăng Facebook và tin nhắn riêng cho từng khách. Chọn kiểu, sửa theo ý rồi bấm Copy. Phần sửa không được lưu lại, nên sửa xong copy luôn.</p></div>
 <div class="card"><h2>Lưu ý</h2><p>Nếu đang mở trong Messenger hoặc Zalo mà không tải được file, bấm dấu ba chấm và chọn mở bằng Chrome hoặc Safari.</p></div>
 </section>
 </div><div id="toast"></div>
@@ -84,7 +89,7 @@ const $=s=>document.querySelector(s),BASE='https://linhquanwedding.khunglongcon.
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1600)};
 const copy=t=>navigator.clipboard.writeText(t).then(()=>toast('Đã copy')).catch(()=>prompt('Copy:',t));
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));$('#t-rsvp').classList.toggle('hide',b.dataset.t!='rsvp');$('#t-guest').classList.toggle('hide',b.dataset.t!='guest');$('#t-gift').classList.toggle('hide',b.dataset.t!='gift');$('#t-check').classList.toggle('hide',b.dataset.t!='check');$('#t-help').classList.toggle('hide',b.dataset.t!='help')});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));$('#t-rsvp').classList.toggle('hide',b.dataset.t!='rsvp');$('#t-guest').classList.toggle('hide',b.dataset.t!='guest');$('#t-gift').classList.toggle('hide',b.dataset.t!='gift');$('#t-check').classList.toggle('hide',b.dataset.t!='check');$('#t-ty').classList.toggle('hide',b.dataset.t!='ty');$('#t-help').classList.toggle('hide',b.dataset.t!='help')});
 
 const HASH='b02c60fbb5a522c9ffc9df058f542c546b5b211bac5bb080a8d15fd130f0dca6';
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -178,6 +183,69 @@ F.onSnapshot(ckRef,d=>{CK=d.exists()?d.data().items:ckDef();ckRender()},()=>{$('
 $('#ckList').onchange=e=>{const x=CK.find(c=>c.id===e.target.dataset.id);if(x){x.done=e.target.checked;ckSave()}};
 $('#ckList').onclick=e=>{const id=e.target.dataset.x;if(!id)return;const x=CK.find(c=>c.id===id);if(confirm('Xóa việc '+x.t+'?')){CK=CK.filter(c=>c.id!==id);ckSave()}};
 $('#ckList').onsubmit=e=>{e.preventDefault();const i=e.target.querySelector('input'),t=i.value.trim();if(!t||!CK)return;CK.push({id:'u'+Date.now(),g:i.dataset.g,t,done:false});i.value='';ckSave()};
+
+/* Status và tin nhắn cảm ơn */
+const FB={
+    'Trang trọng':[
+      "Kính thưa quý ông bà, cô chú, anh chị cùng toàn thể bạn bè gần xa,\nNgày 27.12.2026 đã khép lại, nhưng những khoảnh khắc ấm áp mà mọi người dành cho vợ chồng con sẽ còn ở lại mãi. Thay mặt hai bên gia đình, Linh & Quân xin gửi lời tri ân sâu sắc đến tất cả mọi người đã không quản đường xa, dành thời gian quý báu đến chung vui, gửi gắm những lời chúc phúc và tình cảm chân thành.\nChúng con xin cảm ơn ba mẹ hai bên, những người đã dành cả cuộc đời để vun đắp nên ngày hôm nay của chúng con.\nTrong lúc đón tiếp không tránh khỏi điều sơ suất, kính mong mọi người rộng lòng lượng thứ. Kính chúc quý vị luôn dồi dào sức khoẻ, bình an và hạnh phúc. 🤍",
+      "Có những ngày đi qua rất nhanh, nhưng sẽ ở lại trong lòng rất lâu.\nNgày 27.12 vừa qua, khi Linh & Quân chính thức nên duyên vợ chồng, chúng con đã được nhìn thấy những gương mặt thân thương nhất. Ông bà, cô chú, anh chị, bạn bè, đồng nghiệp, có người đi cả chặng đường dài chỉ để có mặt trong khoảnh khắc ấy.\nCon xin cảm ơn ba mẹ đã nuôi dưỡng, tảo tần, và hôm nay trao cho chúng con một khởi đầu trọn vẹn. Cảm ơn tất cả mọi người vì từng lời chúc, từng cái nắm tay, từng ánh mắt mừng vui.\nVợ chồng con xin hứa sẽ thương yêu, nâng đỡ nhau đi hết đoạn đường phía trước để không phụ tấm lòng của mọi người. Kính chúc quý vị luôn mạnh khoẻ và an yên. 🤍"
+    ],
+    'Ấm áp':[
+      'Cảm ơn mọi người đã đến, đã chúc, đã cười cùng tụi mình trong ngày 27.12 vừa rồi. 💍\nNhìn lại ảnh mới thấy mình được thương nhiều như vậy. Tụi mình sẽ giữ những lời chúc ấy thật kỹ, sống thật tốt để không phụ lòng mọi người.\nThương lắm! Linh & Quân',
+      'Một ngày dài mà trôi qua nhanh quá. Cảm ơn ba mẹ hai bên đã lo cho tụi con từng chút, cảm ơn họ hàng, anh chị em và bạn bè đã có mặt, người ở xa thì gửi lời chúc, gửi quà về.\nTừ hôm nay tụi mình chính thức là một nhà rồi. ❤️'
+    ],
+    'Vui vẻ':[
+      'Chính thức hết ế! 🎉\nCảm ơn cả nhà đã tới quẩy cùng Linh & Quân hôm 27.12. Đồ ăn hết, rượu hết, chỉ có tình cảm mọi người là còn nguyên. Ai chưa kịp chụp hình với cô dâu chú rể thì hẹn cà phê bù nha!',
+      'Đám cưới xong rồi, giờ mới có thời gian ngồi đọc lại hết lời chúc. Cảm ơn mọi người nhiều nha, vui không tả nổi! Ai có ảnh đẹp nhớ gửi tụi mình xin với nha 📸'
+    ],
+    'Ngắn gọn':[
+      'Cảm ơn mọi người đã đến chung vui cùng Linh & Quân. Thương nhiều! 🤍',
+      '27.12.2026 ✨ Cảm ơn tất cả mọi người vì một ngày thật trọn vẹn. Linh & Quân'
+    ]
+  };
+  const MSG={
+ "Ông bà, cô chú (xưng con)": {
+  "def": "cô chú",
+  "t": [
+   "Dạ con chào {ten}. Vợ chồng con xin cảm ơn {ten} đã dành thời gian đến dự đám cưới của tụi con. Hôm đó khách đông, tụi con chưa kịp mời {ten} được chu đáo, có gì thiếu sót mong {ten} bỏ qua cho tụi con. Con kính chúc {ten} và gia đình luôn mạnh khoẻ, bình an ạ!",
+   "Dạ con chào {ten}. Tụi con đã nhận được quà và lời chúc của {ten} rồi ạ, vợ chồng con quý lắm. Tiếc là hôm đó {ten} không ghé được, hôm nào tụi con xin phép qua thăm {ten} ạ. Con chúc {ten} nhiều sức khoẻ!"
+  ]
+ },
+ "Họ hàng lớn (xưng cháu)": {
+  "def": "bác",
+  "t": [
+   "Dạ cháu chào {ten}. Vợ chồng cháu cảm ơn {ten} đã đến chung vui trong ngày cưới của tụi cháu. Hôm đó bận bịu quá, cháu chưa kịp ngồi hỏi thăm {ten} được nhiều, có gì sơ suất mong {ten} thông cảm cho tụi cháu. Cháu chúc {ten} và cả nhà luôn mạnh khoẻ ạ!",
+   "Dạ cháu chào {ten}. Tụi cháu nhận được quà và lời chúc của {ten} rồi ạ, cảm ơn {ten} nhiều lắm. Dịp gần nhất vợ chồng cháu sẽ qua thăm {ten} ạ!"
+  ]
+ },
+ "Anh chị (xưng em)": {
+  "def": "anh chị",
+  "t": [
+   "Em cảm ơn {ten} đã đến chung vui với vợ chồng em nha. Hôm đó lu bu quá em chưa kịp ngồi nói chuyện với {ten} được, có gì sơ suất {ten} thông cảm cho em nhé. Chúc {ten} và gia đình luôn vui khoẻ!",
+   "Em nhận được quà với lời chúc của {ten} rồi, cảm ơn {ten} nhiều lắm. Tiếc là hôm đó {ten} không ghé được, hẹn bữa nào vợ chồng em mời {ten} đi cà phê nha!"
+  ]
+ },
+ "Bạn bè (xưng mình)": {
+  "def": "bạn",
+  "t": [
+   "Cảm ơn {ten} đã tới chung vui với tụi mình nha! Có {ten} hôm đó vui hẳn luôn. Hôm nào rảnh tụi mình mời cà phê nói chuyện cho đã nhé 💛",
+   "Tụi mình nhận được quà và lời chúc của {ten} rồi, cảm ơn nhiều lắm nha. Tiếc là {ten} không tới được, hẹn dịp gần nhất gặp nhau nhé!"
+  ]
+ },
+ "Em (xưng anh chị)": {
+  "def": "em",
+  "t": [
+   "Anh chị cảm ơn {ten} đã đến chung vui với anh chị nha. Hôm đó đông quá chưa nói chuyện được với {ten} nhiều, bữa nào anh chị rủ {ten} đi ăn bù nha!",
+   "Anh chị nhận được quà với lời chúc của {ten} rồi, cảm ơn {ten} nhiều nha. Tiếc là {ten} không ghé được, hẹn gặp {ten} sớm nhé!"
+  ]
+ }
+};
+  const opts=o=>Object.keys(o).map(k=>`<option>${esc(k)}</option>`).join('');
+const cards=a=>a.map(t=>`<div class="ty"><textarea rows="7">${esc(t)}</textarea><button class="btn sm">Copy</button></div>`).join('');
+const tyFb=()=>{$('#tyFb').innerHTML=cards(FB[$('#tyTone').value])};
+const tyMsg=()=>{const m=MSG[$('#tyRole').value],n=$('#tyGuest').value.trim()||m.def;$('#tyGuest').placeholder='Cách gọi khách (vd: '+m.def+' Hoa)';$('#tyMsg').innerHTML=cards(m.t.map(t=>{const v=t.split('{ten}').join(n);return v.charAt(0).toUpperCase()+v.slice(1)}))};
+$('#tyTone').innerHTML=opts(FB);$('#tyRole').innerHTML=opts(MSG);$('#tyTone').onchange=tyFb;$('#tyRole').onchange=tyMsg;$('#tyGuest').oninput=tyMsg;tyFb();tyMsg();
+$('#t-ty').onclick=e=>{if(e.target.tagName==='BUTTON')copy(e.target.previousElementSibling.value)};
 
 /* Sổ tiền mừng: dữ liệu nằm dưới khoá suy ra từ mật khẩu sổ */
 const GV="7d48877bc40024e9b53517c60ee878962ac97225c96e324ad78dbe7d99ed0650",GC='giftbook_linhquan',GM='giftbook_linhquan_meta';

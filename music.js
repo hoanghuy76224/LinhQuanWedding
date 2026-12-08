@@ -3,7 +3,7 @@
   if (document.getElementById('weddingMusic')) return;
   var audio = document.createElement('audio');
   audio.id = 'weddingMusic';
-  var musicUrl = 'https://video.khunglongcon.com/the-gioi-cua-anh.mp3';
+  var musicUrl = '/i-do-911.mp3';
   audio.loop = true;
   audio.preload = 'none';
   audio.volume = 0.6;
